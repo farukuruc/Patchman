@@ -1,4 +1,4 @@
-# Patchman 1.5.1-stable
+# Patchman v2.0
 
 **Small, useful features for the Sony NW-A55 with Walkman One 3.02.**
 
@@ -7,10 +7,14 @@ Audio Path information, quick links to the current album and album artist,
 album years, sorting choices, optional artist photos and a cleaner player screen.
 It keeps Sony's familiar interface.
 
+> **Known issue: Add to Playlist can freeze the player.** It may happen with one track or a whole album, sometimes after several successful additions. The player may restart. This issue is **not fixed in v2.0**. Avoid this action if you need uninterrupted use. Normal playlist playback is a different operation. See [Known issue: Add to Playlist](#known-issue-add-to-playlist).
+
+**Classic / Precise PEQ is included in this v2.0 package. Classic is the default; a saved choice is preserved.**
+
 **One complete package, two installation paths:**
 
-- **Working Patchman v1.1 or v1.5:** install v1.5.1 directly with **Install**. Do not remove v1.1, return to stock or reset the player just for this update.
-- **First Patchman installation, or an old/unknown firmware setup:** complete the clean preparation: **stock Sony firmware > fresh official Walkman One 3.02 > Patchman v1.5.1**. Follow the clean steps even if an old installation already says Walkman One 3.02.
+- **Working Patchman v1.1, v1.5, v1.5.1, v1.6 or a supported v2 preview:** install v2.0 directly with **Install**. Do not remove v1.1, return to stock or reset the player just for this update.
+- **First Patchman installation, or an old/unknown firmware setup:** complete the clean preparation: **stock Sony firmware > fresh official Walkman One 3.02 > Patchman v2.0**. Follow the clean steps even if an old installation already says Walkman One 3.02.
 
 Patchman does not install Walkman One. This is a full package, not a small update that needs an older Patchman ZIP.
 
@@ -19,22 +23,26 @@ The Artist setting is not supported by this feature.
 
 ## Contents
 
-- [What is new in v1.5.1](#what-is-new-in-v151)
+- [What is new in v2.0](#what-is-new-in-v20)
 - [Requirements](#requirements)
 - [Features](#features)
 - [Installation](#installation)
 - [Check your installation](#check-your-installation)
 - [Album Play and total time](#album-play-and-total-time)
+- [Playlist Play and total time](#playlist-play-and-total-time)
 - [Player screen and battery](#player-screen-and-battery)
 - [Sorting Options](#sorting-options)
 - [Album years and scrolling](#album-years-and-scrolling)
 - [Artist photos](#artist-photos)
 - [Queue Remaining time](#queue-remaining-time)
 - [Parametric EQ](#parametric-eq)
+- [Classic and Precise PEQ](#classic-and-precise-peq)
+- [Stereo Channel Swap](#stereo-channel-swap)
 - [Cassette Screen](#cassette-screen)
 - [Audio Path](#audio-path)
 - [Go to Album and Album Artist](#go-to-album-and-album-artist)
 - [Update or remove Patchman](#update-or-remove-patchman)
+- [Known issue: Add to Playlist](#known-issue-add-to-playlist)
 - [Required clean setup](#required-clean-setup)
 - [If Walkman One is not accepted](#if-your-walkman-one-installation-is-not-accepted)
 - [Problems and solutions](#problems-and-solutions)
@@ -42,40 +50,47 @@ The Artist setting is not supported by this feature.
 - [Questions](#questions)
 - [Credits](#credits)
 
-## What is new in v1.5.1
+## What is new in v2.0
 
-**Recommended update for v1.5 users.**
+**Compared with v1.5.1, v2.0 includes all of the following. You do not need the versions in between.**
 
-- **Original Sony scrolling:** fixes short titles moving or disappearing after a long title on Now Playing and the mini-player by restoring Sony's original marquee.
-- **Clearer half-ring battery:** a white percentage beside a half-circle replaces the battery box and fill. Remaining charge is white; the used section is dim. Charging and FULL labels are kept.
-- **Version label:** Unit Information shows **Patchman v1.5.1**.
+- **Modern METALLIC cassette:** replaces the purple UCX design. The label layout is cleaner, with matching gold details and a Walkman symbol. Old tape labels such as INDEX, A/B, noise reduction, tape type and 46-minute markings are removed. There is no CD symbol.
+- **More information on the cassette:** song and artist on the white label; album and tagged year below it; current track/queue count and remaining queue time on the right. Long album names are shortened with `...`. Missing information is left out rather than guessed.
+- **Cassette movement and updates:** the reels and the tape window move together during playback. Metadata and the remaining-time display update during playback and track changes. The cassette also gets current playback information when HOLD is used from another screen. Animation stops while the display is off.
+- **Playlist Play and total time:** the playlist track page gets an album-style Play button and a total-duration row. Play starts from the first track. Empty playlists cannot start, and the added controls are hidden in Sony's edit mode. Total time may show `--:--` while information loads.
+- **Go to from playlist playback:** Go to Album and Album Artist can resolve tracks played from a playlist. The track must match the library metadata. An ambiguous match stops instead of opening a guessed album.
+- **Cassette year lookup for playlist playback:** the year can be found from exact artist and album metadata when a playlist entry does not provide a usable library track ID. Missing or conflicting years stay blank. Restart after library changes is still needed.
+- **Stereo Channel Swap:** a saved On/Off checkbox below Parametric EQ in Sound Settings. On exchanges left and right on supported PCM routes. It works independently of PEQ and does not need a restart for each switch. DSD/DoP is not swapped.
+- **Classic / Precise PEQ:** choose the existing Classic calculation or FluidEQ-based, analog-matched Precise in the Parametric EQ page. The choice is saved and the active profile is recalculated. Changing the mode does not turn PEQ on if it is off.
+- **PEQ mode in Audio Path:** Parametric EQ shows the saved mode next to its state, such as `ON (configured) / Precise` or `OFF / Classic`.
+- **Stereo Swap in Audio Path:** shows `ON (configured)`, `OFF` or `Unknown`, using the same saved switch. This is configuration information, not a measurement of the final output.
+- **Version label:** Unit Information shows **Patchman v2.0**.
 
-Users with working v1.5 or v1.1 can install directly. After every update,
-disconnect USB and fully power the player off and on. There is no ReturnTo
-installer in this ZIP. Keep your previous working ZIP separately.
+**Known issue:** Add to Playlist can freeze the player. The playlist additions above do not mean this issue is fixed.
 
-### Features kept from v1.5
+### Features already present in v1.5.1
 
-V1.5.1 includes all v1.1 features. You do not need to install them separately.
+These are kept, not new v2.0 changes:
 
-- **Sorting Options:** choose Newest first, Oldest first, A–Z or Z–A for the albums inside an artist.
-- **Cleaner shared top bar:** format information is on the left. Playback state, Bluetooth/NFC when available, volume and battery are grouped on the right.
-- **Battery percentage:** shows the value reported by Sony, a charging mark while charging, and FULL when Sony reports full charge.
-- **Simpler volume display:** 30 instead of 030; three-digit values still fit. The speaker and number have no box around them.
-- **More space on Now Playing:** the album-name row is removed. The song title, artist, time labels and seek line have better spacing.
-- **Smaller visible playback controls:** the three main buttons are balanced on Now Playing and the mini-player. Their original touch areas stay the same.
-- **New icons:** flat shuffle and repeat icons, plus a new arrow icon for Go to. Shuffle and repeat are dim when off. Repeat One shows 1.
-- **Original Sony long-title scrolling:** long song names use the native pause and restart behavior on Now Playing and the mini-player. Short names stay centered.
-- **Version label:** Unit Information shows **Patchman v1.5.1**.
+- PEQ profiles, album Play/total time and Play Queue Remaining time.
+- Album-year sorting choices, optional internal artist photos and Go to.
+- The compact shared top bar, Sony-reported battery percentage and half-ring indicator.
+- The top-bar volume shortcut, even though the old volume marks are hidden.
+- The two-row song/artist layout, smaller visible full/mini playback controls and new shuffle/repeat/Go to icons.
+- Sony's original long-title scrolling. The experimental continuous loop is not restored.
 
-The PEQ audio engine is unchanged from the working v1.1 release. V1.5.1 does not add Bluetooth PEQ verification or a new sound signature.
+### Installer changes
+
+The same complete Install package handles first installations and supported updates. It checks file identities, package checksums and free space. It uses internal contents storage for the large archive and keeps the small runtime partition for runtime data when space allows.
+
+An identical installed file is not copied again, but its expected owner and permissions are still enforced. User music, profiles, photos and saved preferences are kept. An already verified **identical audio build** keeps its confirmation. An update from v1.5.1 changes the audio binary and must pass its own first-playback check.
 
 ## Requirements
 
 | Item | Requirement |
 | --- | --- |
 | Player | Sony NW-A55 |
-| Firmware | Supported Walkman One 3.02; working Patchman v1.1 can update directly |
+| Firmware | Supported Walkman One 3.02; working supported Patchman installations can update directly |
 | Computer | Windows, to run the included installer |
 | Connection | A USB cable that supports data transfer |
 | Storage | Free space on the player's internal storage |
@@ -97,20 +112,21 @@ Patchman changes the player software. It is not an official Sony update.
 
 | Feature | What it does |
 | --- | --- |
-| Album total time | Shows the total length of the album on its track page |
-| Play button | Starts the album from its first track |
+| Album and playlist total time | Shows the total length on the open track page when durations are available |
+| Play button | Starts the open album or playlist from its first track |
 | Album years and order | Shows tagged years; offers newest, oldest, A–Z and Z–A inside an artist |
 | Artist photos | Uses optional JPG/PNG files from internal ARTIST-PHOTOS |
 | Queue Remaining | Shows the time left in the current playback list |
-| Parametric EQ | Loads headphone EQ profiles from `.txt` files |
-| Cassette Screen | Shows a purple Sony UCX cassette while HOLD is active |
-| Audio Path | Shows format, Direct Source, PEQ and connection information |
+| Parametric EQ | Loads headphone EQ profiles from `.txt` files, with saved Classic / Precise choice |
+| Cassette Screen | Shows the custom METALLIC cassette, track metadata, queue count and remaining time during HOLD |
+| Audio Path | Shows format, Direct Source, PEQ, Stereo Channel Swap and connection information |
+| Stereo Channel Swap | Exchanges left and right PCM channels with a saved On/Off switch |
 | Go to | Opens the current album or album artist from Now Playing |
 | Help label | Shows Audio Path instead of Bookmark List in View Help |
-| Version label | Shows Patchman v1.5.1 in Unit Information |
+| Version label | Shows Patchman v2.0 in Unit Information |
 
 Bookmark List is replaced by Audio Path. Bookmark actions are removed from the
-affected menus. **Add to Playlist** remains available.
+affected menus. **Add to Playlist** remains visible, but it has the unresolved freeze issue described above.
 
 On Standard Now Playing, **Change Playback Screen** is replaced by **Go to**.
 That menu no longer offers the spectrum analyzer or level meters.
@@ -121,29 +137,29 @@ That menu no longer offers the spectrum analyzer or level meters.
 
 | Your player now | What to do |
 | --- | --- |
-| Patchman v1.1 works normally | Follow **Update from working v1.1** below. Use Install directly. |
-| A working v1.5.1 preview from this project | Use the same direct Install steps. |
+| Supported Patchman v1.1 / v1.5 / v1.5.1 / v1.6 works normally | Follow **Update from working Patchman** below. Use Install directly. |
+| A supported working Patchman release or project preview | Use the same direct Install steps. |
 | No Patchman, only stock firmware or an older/unknown Walkman One setup | Follow **Required clean setup**, then install the patch. |
 | Unsupported player version or unknown modified files | Keep the log and follow the clean setup. Do not bypass checks. |
 
-### Update from working v1.1 or v1.5
+### Update from working Patchman
 
-1. Back up `PEQ`, `ARTIST-PHOTOS`, `CFW` and any other important files to your PC. Keep your working v1.1 ZIP too.
-2. Download this v1.5.1 `Patchman_NW-A55.zip` and extract the **whole ZIP to a new folder**. Do not mix its files with v1.1 or a test package.
+1. Back up `PEQ`, `ARTIST-PHOTOS`, `CFW` and any other important files to your PC. Keep your previous working ZIP too.
+2. Download this v2.0 `Patchman_NW-A55_v2.0.zip` and extract the **whole ZIP to a new folder**. Do not mix its files with an older release or a test package.
 3. Keep the microSD card inserted if it contains your library. Connect the player by USB.
-4. Run **Install/FirmwareUpdateTool.exe** from the v1.5.1 folder and follow the instructions.
+4. Run **Install/FirmwareUpdateTool.exe** from the v2.0 folder and follow the instructions.
 5. Wait until the update is complete. Disconnect USB, fully turn the player off, and start it again without USB.
-6. Open Unit Information and check **Patchman v1.5.1**. Check playback, your PEQ selection and the new Sorting Options.
+6. Open Unit Information and check **Patchman v2.0**. Play wired PCM/FLAC audio for at least 30 seconds before the next full restart if you came from v1.5.1, the earlier v2 without Precise, or another older audio build. Then check playback, PEQ, Stereo Channel Swap and Audio Path.
 
-**Do not run Remove first. No stock return, Walkman One reinstall or factory reset is needed for a working v1.1 update.**
+**Do not run Remove first. No stock return, Walkman One reinstall or factory reset is needed for a supported direct update.**
 
-The installer keeps music, PEQ profile files, the selected PEQ profile/on-off choice, artist photos and supported preferences. It keeps an existing successful PEQ playback check because the audio components are unchanged. A missing sorting preference starts at Newest first.
+The installer keeps music, PEQ profile files, the selected PEQ profile/on-off choice, artist photos and supported preferences. It keeps a successful playback check only when the installed audio build is identical. An update from v1.5.1 needs a new check because v2.0 adds Stereo Channel Swap and new profile compilation. The earlier v2 without Precise also needs a new check. If you already confirmed the working Precise package, this release keeps the same audio identity and does not ask for a new check. A missing sorting preference starts at Newest first.
 
 If the installer rejects unknown files, save the error and log. Use the clean route below instead of forcing installation.
 
 ### Required clean setup
 
-**Use this section for a first Patchman installation or an old/unknown setup. It is not required for the working v1.1 update path above. Return fully to stock Sony firmware, then install a fresh official Walkman One 3.02. An old setup already showing 3.02 still needs this preparation.**
+**Use this section for a first Patchman installation or an old/unknown setup. It is not required for the supported direct update path above. Return fully to stock Sony firmware, then install a fresh official Walkman One 3.02. An old setup already showing 3.02 still needs this preparation.**
 
 Follow this order:
 
@@ -166,8 +182,8 @@ Do not install Patchman directly over an old or unknown Walkman One setup. Compl
 ### Before you start
 
 1. Confirm that the player is an **NW-A55**.
-2. For a first installation, complete **Required clean setup** above. Working v1.1 users should follow **Update from working v1.1** instead.
-3. Download `Patchman_NW-A55.zip`.
+2. For a first installation, complete **Required clean setup** above. Existing supported users should follow **Update from working Patchman** instead.
+3. Download `Patchman_NW-A55_v2.0.zip`.
 4. Extract the **whole ZIP** to a new folder on your computer.
 
 Keep every file and folder together. Do not run the installer from inside the
@@ -183,7 +199,12 @@ Patchman_NW-A55/
   Remove/
     FirmwareUpdateTool.exe
     Data/
+    FirmwareUpdateTool.exe
+    Data/
   README.md
+  CHANGELOG.md
+  THIRD_PARTY_NOTICES.md
+  Source/Precise/
   SHA256SUMS.txt
   manifest.json
 ```
@@ -208,19 +229,18 @@ Turning the screen off and on is not a full restart.
 When the player starts with USB connected, the original Sony interface may
 appear. This is expected. Check Patchman after a start without USB.
 
-### First PEQ installation
+### First playback check
 
-If this is the first time the Patchman PEQ system is installed on the player:
+Follow these steps on a first installation, when updating from v1.5.1 or the earlier v2 without Precise, or whenever the installer says **Audio check required**:
 
 1. Start the player without USB.
 2. Connect wired headphones.
-3. Play a normal PCM/FLAC track and confirm that sound plays.
+3. Play a normal PCM/FLAC track for at least **30 seconds** and confirm that sound plays. PEQ and Stereo Channel Swap can stay off for this check.
 4. Do this **before the next full restart**. It completes the first playback
    check.
 
 USB-connected boots defer the first playback check. On the first start without
-USB, play wired PCM/FLAC audio before restarting again. No fixed 30-second
-playback time is required; the check needs successful audio output.
+USB, play wired PCM/FLAC audio before restarting again. The check looks for successful audio output; 30 seconds is a simple recommended test period, not an exact timer built into the patch.
 
 An update keeps an existing successful PEQ playback check when the audio
 components match. You do not need to repeat this first-install process for
@@ -236,11 +256,11 @@ After starting without USB, check these items:
 - Open an album: total time and a **Play** button should appear.
 - Open Play Queue: **Remaining** should appear when the required information
   is ready.
-- Open Sound settings: **Parametric EQ** should be available.
+- Open Sound Settings: **Parametric EQ** and **Stereo Channel Swap** should be available. Check the saved swap state on **Audio Path** too.
 - Open Basic Settings: **Sorting Options** and **Cassette Screen** should be available near Device Settings.
 - Open the old Bookmark List page: it should now show **Audio Path**.
 - Open View Help from Now Playing: its right-hand label should say **Audio Path**.
-- Open Unit Information: it should show **Patchman v1.5.1**.
+- Open Unit Information: it should show **Patchman v2.0**.
 - Open an album artist: years should appear below album names. Newest first is the default; another saved order may be active. The All row is hidden in this list.
 - Check the new top bar, original Sony long-title scrolling and mini-player controls.
 - If you added an artist photo, check it in the Artist list. An artist without
@@ -265,13 +285,21 @@ Album and artist names keep their original single-line layout. The album-year
 label is shown separately below each album name. This release does not add disc
 groups or a large album cover above the track list.
 
+## Playlist Play and total time
+
+Open a playlist to see its track list. **Play** starts from the first track. You can still tap any individual track. The total includes the tracks in that playlist; it may show `--:--` while durations load. An incomplete total is not shown as a finished value.
+
+Sony's **Edit Song Order** mode keeps its normal Done header and ordering controls. The added Play/total row is hidden while editing. An empty playlist cannot start through Play.
+
+Playing a playlist and **Add to Playlist** are different operations. The Add to Playlist action has the known freeze issue below. Adding tracks to a saved playlist does not promise that an already-playing queue will be rebuilt immediately.
+
 ## Player screen and battery
 
 The top bar is shared across the player screens. Format information stays on the left. The right side shows playback state, wireless icons when Sony reports them, speaker/volume and battery. Bluetooth and NFC icons do not take space when they are hidden.
 
 **The old strip of volume marks is removed, but the top-bar touch area still works. Tap the top bar to open Sony's volume control panel, including the area where the old strip was.** Removing the visible marks does not remove the volume shortcut. The small playback/seek status moved from below the format text into the right group. Play, pause, next/previous and fast-seek notifications use Sony's reported state.
 
-On Standard Now Playing, only the **song title and artist** remain below the timeline. The separate album-name row is removed. Use Go to > Album to open the album. Long song titles use the original Sony scrolling on Now Playing and the mini-player, including the original pause and restart behavior. Short titles stay centered. The continuous loop from v1.5.1 is no longer active.
+On Standard Now Playing, only the **song title and artist** remain below the timeline. The separate album-name row is removed. Use Go to > Album to open the album. Long song titles use the original Sony scrolling on Now Playing and the mini-player, including the original pause and restart behavior. Short titles stay centered. The experimental continuous loop from v1.5 was removed in v1.5.1 and stays removed.
 
 The three main playback buttons have smaller visible images in both layouts. Their touch areas and click/hold actions remain native. Shuffle is dim when off and white when on. Repeat keeps Off, One and All; One shows a small 1.
 
@@ -481,27 +509,61 @@ Bluetooth audio and Bluetooth PEQ have **not** been tested. The author uses wire
 headphones. The wired test does not prove that Bluetooth, USB audio, or every
 playback mode works in the same way.
 
+## Classic and Precise PEQ
+
+Open **Sound Settings > Parametric EQ** and choose **Classic** or **Precise**. The first-install default is Classic. An existing saved choice stays selected during a supported update.
+
+| Mode | How it works |
+| --- | --- |
+| Classic | Keeps the existing Patchman cookbook filter calculation, as used by Equalizer APO-style profiles |
+| Precise | Uses the pinned FluidEQ analog-matched filter designs, with minimum phase and clean/constant Q |
+
+Both modes read the same frequency, gain, Q and preamp values from your `.txt` file. The mode is a global PEQ choice, not a different setting for each profile. Selecting a mode recalculates the active profile. No full restart is needed for each change. If PEQ is off, it stays off. Loading a different profile and starting the player again use the saved mode. If a calculation fails, an error is shown and the old control file is kept.
+
+Precise mainly changes some filter shapes near the high end of the frequency range. It does not mean that every profile becomes better or brighter. Profiles made for Classic can sound different in Precise.
+
+The pinned FluidEQ version uses a matched shelf only near Q 0.707, with a tolerance of 0.02. Other shelf Q values use the Classic formula. For example, **HSC 4600 Hz / +4 dB / Q 1.000** stays Classic in both modes. High-frequency PK filters in the same profile can still change. Do not change Q simply to force a matched shelf.
+
+Precise is the coefficient design from FluidEQ commit `eb18ca0107fa035d5d01ea9535601c5539e21617`, not the whole FluidEQ app. It adds no Windows engine, normalizer, DSP rack, linear-phase mode or character models. To compare with that FluidEQ design, use Precise, Minimum phase, Constant Q, Normal strength and no extra effects, with the same profile and sample rate. Matching the calculation does not prove identical physical output from different devices.
+
+Coefficients are calculated when the profile or mode changes. The existing audio cascade processes them while music plays; no second EQ pass is added. Real-device battery use has not been measured.
+
+## Stereo Channel Swap
+
+Open **Settings > Sound Settings > Stereo Channel Swap**, below **Parametric EQ**.
+
+| Setting | Result |
+| --- | --- |
+| Off | Normal left and right channels; first-install default |
+| On | Left goes to the right ear, and right goes to the left ear |
+
+The choice is saved. The audio layer checks it about every 250 ms during audio writes, so each switch needs no full restart. PEQ can be on or off. The swap does not change your EQ profile, filter values or volume setting.
+
+It swaps whole PCM sample slots after the existing DSP work. Supported wired formats are S16_LE, S24_LE, S24_3LE and S32_LE. DSD/DoP, mono and unknown formats are not swapped. The setting is disabled during USB audio connection.
+
+The wired switch was reported working on the author's NW-A55. Bluetooth uses the existing verified-format PCM path, but still needs separate device listening tests. Do not assume that the wired test verifies every output mode.
+
+Use a trusted left/right channel test with wired headphones. Try Off, On and Off again. Audio Path reports the saved setting, not a live output measurement.
+
 ## Cassette Screen
 
-Open **Basic Settings > Cassette Screen**. In v1.5.1 it is below **Sorting Options**, near **Device Settings**.
+Open **Basic Settings > Cassette Screen**, near **Sorting Options** and **Device Settings**. Turn it on to show the custom **METALLIC** cassette during HOLD. Turn it off to keep the normal Sony view.
 
-Turn it on to use the purple Sony UCX cassette view. Turn it off to keep the
-normal Sony view during HOLD.
+The cassette has:
 
-When enabled:
+- Song and artist names, left-aligned on the two white label rows.
+- Album and tagged year below them, separated by a middle dot: `Rebel Yell · 1983`.
+- Current track and queue count on the right, for example `3/9`.
+- Remaining queue time when the player provides enough information. This includes the unfinished part of the current track.
+- Gold details and a Walkman symbol. The right-side CD symbol and old INDEX, A/B, noise-reduction, tape-type and 46-minute text are removed.
 
-- HOLD activates the cassette view when the normal player view is available.
-- Track and artist names appear in capital letters.
-- The reels turn while music plays and stop when playback is paused.
-- Animation stops while the display is off.
-- The cassette view returns when you wake the display while HOLD is active.
+Long album names are shortened with `...`. The year comes from Sony's indexed metadata, not an internet lookup. Unknown or conflicting years stay blank. Playlist playback can use an exact artist/album metadata lookup when there is no usable native track ID. After adding music or changing tags, let Sony finish indexing, then fully restart without USB.
 
-The on/off choice is saved across restarts. This feature uses one selected purple
-cassette design. It does not include Wampy's full interface or a skin menu.
+The reels and the middle tape-window movement share playback timing. They stop on pause, and animation stops while the display is off. The cassette returns when you wake the display with HOLD active. It reads current playback information even when HOLD was entered from a different player screen.
 
-Sony's HOLD warning may briefly appear when you press a locked button. The reels
-may also have a short delay when the display wakes. These behaviours do not mean
-that music has stopped.
+The current count describes the playback queue. In shuffle, repeat or a custom queue it does not necessarily describe the track's original position in its album. Missing durations or queue information can leave the remaining-time field blank. The cassette does not change your queue.
+
+Sony's HOLD warning can still appear briefly when a locked button is pressed. A short wake-up delay is possible. This release has one cassette design, not Wampy's full interface or a theme selector.
 
 ## Audio Path
 
@@ -512,9 +574,10 @@ It shows:
 
 - Format information reported by Sony.
 - Direct Source on/off state.
-- PEQ configuration state.
+- PEQ configuration state and saved mode, for example **ON (configured) / Precise**, **ON (configured) / Classic** or **OFF / Precise**. An unreadable or invalid mode shows **Unknown**.
 - Selected PEQ profile.
 - The preamp value written in that profile.
+- Stereo Channel Swap: **ON (configured)**, **OFF** or **Unknown**.
 - Output connection information, when available.
 
 **This is an information page.** It does not change your sound settings.
@@ -522,7 +585,7 @@ Use the Parametric EQ screen to load a profile or turn PEQ on/off.
 
 Some values may show **Unknown** when the player does not provide the information.
 The format text is not an independent check of the final audio output.
-Likewise, **ON (configured)** shows the PEQ configuration. It is not a live
+Likewise, **ON (configured)** shows the saved PEQ or channel-swap configuration. It is not a live
 measurement proving that every audio sample is being processed.
 
 ## Go to Album and Album Artist
@@ -566,19 +629,25 @@ The track artist and album artist can be different. For example, a compilation
 may use **Various Artists** as its album artist. In that case, Album Artist
 opens **Various Artists**, not the individual performer.
 
-The **Artist** display mode is not supported by Go to in v1.5.1. Do not switch to that mode
+The **Artist** display mode is not supported by Go to in v2.0. Do not switch to that mode
 and expect the Album Artist shortcut to change its behaviour.
 
 Go to is implemented for the **English Standard Now Playing menu**. Other
 languages and playback screens are not verified. If track or library information
 does not match, the feature stops instead of guessing a destination.
 
+### Go to while playing a playlist
+
+The same Album and Album Artist choices work with a track started from a playlist. Patchman looks for the matching title, track artist and album in Sony's library. It then uses that track's album and album-artist identities. Two artists can have albums with the same name, such as Greatest Hits; the album name alone is not used to choose the destination.
+
+If the exact track cannot be found, or more than one match remains, Go to stops with an error rather than opening a guessed album. Keep **Artist List Display > Album Artist** enabled for playlist playback too.
+
 ## Update or remove Patchman
 
 ### Update an existing installation
 
-For working v1.1, v1.5 or a supported project preview, use the direct Install steps in
-[Update from working v1.1 or v1.5](#update-from-working-v11-or-v15). Do not remove Patchman first.
+For working v1.1, v1.5, v1.5.1, v1.6 or a supported v2 preview, use the direct Install steps in
+[Update from working Patchman](#update-from-working-patchman). Do not remove Patchman first.
 
 The same ZIP is also a complete first installer. No older Patchman package is
 needed. New users follow [Required clean setup](#required-clean-setup) first.
@@ -589,7 +658,7 @@ and install log. Do not bypass compatibility or space checks.
 ### Remove Patchman
 
 1. Connect the player by USB.
-2. Open the **Remove** folder from this v1.5.1 package.
+2. Open the **Remove** folder from this v2.0 package.
 3. Run `FirmwareUpdateTool.exe` and follow its instructions.
 4. When finished, disconnect USB and fully turn the player off/on.
 
@@ -599,6 +668,16 @@ player interface**. It does **not** return to stock Sony firmware.
 Music, PEQ profile files and the saved cassette preference are kept.
 Use the combined package's remover, not an old remover for only one feature.
 
+
+## Known issue: Add to Playlist
+
+**Add to Playlist can freeze the player before the playlist selection screen opens.** It has happened with single tracks and whole albums, sometimes after one or more successful additions. The player may restart. The cause has not been confirmed.
+
+This issue remained after restoring the original playlist track screen and after disabling the added playlist-duration scan. Those tests did not fix it. Restoring the playlist Play/total row in this release is not presented as a fix.
+
+If you do not use playlists, avoid **Add to Playlist**. If you need playlists, keep a backup and prepare them on your computer instead of using the affected action. Existing playlist playback is separate; no equivalent freeze was reported for ordinary playback in these tests. That is not a guarantee for every library.
+
+If it freezes, wait for the automatic restart. If it does not recover, follow Sony's NW-A55 restart procedure. Do not keep repeating the same failing action. Share the steps, version, connection and available logs. The temporary five-second process/kernel sampler from the investigation is not included in this release.
 
 ## If your Walkman One installation is not accepted
 
@@ -613,7 +692,7 @@ If the error remains after these steps, stop and share the latest install log, i
 | Problem | What to check |
 | --- | --- |
 | The installer says the program is damaged | Extract the full ZIP again. Keep the `.exe` and Data folder together. Download again if files are missing. |
-| Installation finishes but the old interface appears | Disconnect USB and fully turn the player off/on. A USB-connected start uses the original interface. |
+| Installation finishes but the old interface appears | Disconnect USB and fully turn the player off/on. A USB-connected start uses the original interface. If you previously used diagnostics, remove `sony_album_test_off` from internal storage before the cable-free restart. |
 | Go to cannot find the album artist | Select Album Artist in Artist List Display. Check file tags, library information and the Artist home icon. |
 | Go to opens a compilation artist | Check the Album Artist tag. Various Artists may be the correct album artist. |
 | A PEQ profile is missing | Put the `.txt` directly in internal storage's PEQ folder, then tap Refresh. |
@@ -622,6 +701,7 @@ If the error remains after these steps, stop and share the latest install log, i
 | Cassette Screen does not appear | Enable it in Basic Settings, activate HOLD, and check the normal player view. |
 | Album or Remaining time is not immediate | Allow time for track lengths to load. Check again after normal playback starts. |
 | Albums stay alphabetical or years are missing | Check Sorting Options. Keep the music SD card inserted, let Sony finish its library update, then fully restart without USB. Check the release-date/year tags and `sony_album-year-cache.log`. |
+| Add to Playlist freezes or restarts the player | Known unresolved issue. Avoid the action and see the dedicated section above. |
 | The installer reports low space | Keep the exact error and install log. Free internal music storage if needed. Do not delete unknown system files. |
 | The installer reports unknown firmware or files | Confirm the model and Walkman One version. Another modification may be present. Do not bypass the check. |
 
@@ -670,37 +750,25 @@ photo files were indexed at that startup.
 
 ## Testing and limits
 
-The main features were tested on the author's **Sony NW-A55 with Walkman One**,
-using a local lossless library and wired headphones.
+The author tests on one **Sony NW-A55 with Walkman One 3.02**, using wired headphones. Earlier clean-install preparation was checked on that device. v2 features were developed and checked through updates on a working player; a fresh physical v2 clean-install test is separate from filesystem simulation.
 
 | Area | Status |
 | --- | --- |
-| Album Play and total time | Tested on the author's device |
-| Long-list queue Remaining fix | Tested, including 50-track and 58-track cases |
-| PEQ selection, on/off and saved preference | Tested on the author's device |
-| Wired Direct Source + PEQ | Tested on the author's device |
-| Cassette Screen and saved preference | Tested on the author's device |
-| Audio Path and horizontal swipes | Tested on the author's device |
-| Go to with Album Artist display | Tested using the route kept from v1.1 |
-| Package checks | The release build runs resource, QML layout, fresh-install, v1.1 update, preference, permissions, removal, recovery and UPG/ZIP checks. The build must pass before it produces the final ZIP. |
-| Album years, Sorting Options and hidden All | Confirmed on the author's device |
-| New top bar, percentage battery, full/mini layout and new icons | Reported working by the author |
-| v1.5.1 original Sony title scrolling and half-ring battery | Host checks passed; installation and updated UI confirmed by the author on NW-A55 |
-| Thin indicator and album scroll boundaries | Confirmed on the author's device |
-| Internal artist photos, loading without album-cover flash and error fallback | Confirmed on the author's device |
-| Clean-install foundation used by v1.1 | Reported working after stock return, factory reset and fresh Walkman One on the author's NW-A55 with Neutral tuning |
-| Bluetooth playback and PEQ | Not tested; the author listens by wired headphones |
-| MP3, AAC, DSD and every other playback mode | Not fully tested by this project |
-| Other players and firmware versions | Not verified |
+| Existing PEQ profiles, album years, sorting, artist photos and compact UI | Reported working in earlier device tests |
+| Modern METALLIC cassette, movement and playback information | Reported working by the author |
+| Playlist Play/total time and playlist Go to | Reported working by the author |
+| Wired Stereo Channel Swap | Reported working by the author |
+| Classic / Precise PEQ | Wired operation reported working by the author; confirm the saved selection after a full restart on your player |
+| Audio Path PEQ mode and Stereo Swap status | Real file-read tests are part of the release build; verify the new mode label after installation |
+| Add to Playlist | Known intermittent freeze; unresolved |
+| Audio and coefficient calculations | Stereo Swap hook tests plus Precise host/ARM and pinned FluidEQ reference comparisons passed in the confirmed feature build |
+| Final installer updates, confirmation, permissions, rollback and file checks | Must pass the final build's filesystem tests before the ZIP is created |
+| Bluetooth PEQ/channel swap and USB output | Not fully verified by device listening tests |
+| Every audio format or other Walkman model | Not verified |
 
-The final v1.5.1 first-install route has filesystem tests in the release build. The author confirmed the v1.5.1 installation and updated UI on the NW-A55 through a direct update. It has not yet had a separate clean installation on a physical device. The author tested the new UI through updates on a working player.
+This release keeps Sony's original title scrolling. It does not include the abandoned security trial or the temporary five-second freeze sampler. Its remaining launch diagnostics are the same as the existing v2 feature bundle. The confirmed Precise audio payload is preserved; only the requested read-only Audio Path mode label is new in this packaging step.
 
-An untested format is not automatically unsupported. It means this project does
-not yet have enough testing to promise correct behaviour for it.
-
-The package does not promise longer battery life, faster performance, or support
-for every NW-A55 setup. The installer checks known firmware files, available
-space and package contents before activating the patch.
+No claim is made that v2 has lower battery use, lower RAM use or faster playback. An unsupported or unknown firmware file is rejected rather than bypassed. The known Add to Playlist issue must remain visible in release notes.
 
 ## Questions
 
@@ -710,7 +778,7 @@ No. Patchman adds features to the existing Sony/Walkman One system.
 
 **Do I need Patchman 1.0 first?**
 
-No. This is a complete package. New users prepare supported Walkman One 3.02 first. Working v1.1 users can update directly.
+No. This is a complete package. New users prepare supported Walkman One 3.02 first. Existing supported users can update directly.
 
 **Does it install Walkman One or change my sound signature?**
 
@@ -727,7 +795,7 @@ No. Keep Artist List Display set to Album Artist in this release.
 
 **Does Audio Path prove the output is bit-perfect?**
 
-No. It displays information from Sony and the saved PEQ configuration.
+No. It displays information from Sony and the saved PEQ and channel-swap configuration.
 It does not measure the final output.
 
 **Will Remove restore stock Sony firmware?**
@@ -742,30 +810,26 @@ No. It removes Patchman and keeps Walkman One.
 - Cinder and its tools/research, including the PEQ foundation and firmware work.
 - Rockbox nwztools, used in the firmware unpacking and packing workflow.
 - Qt and SQLite, used by the interface and metadata components.
+- FluidEQ by Ivan Carmenates Garcia, for the pinned Precise coefficient designs. The standalone helper source and GPL-3.0-or-later license are included in **Source/Precise**.
+- Development included AI assistance with Codex. Device testing and release choices are maintained by the project author.
 
 Patchman is a separate community project. It is not an official Sony or
 MrWalkman firmware release.
 
 ## Release package
 
-This is one complete **v1.5.1-stable** package for both supported updates and first
-installations. The installer includes all feature files and checks them before
-activation. It uses the confirmed clean-install foundation from v1.1, including
-readable UI folder permissions and USB-aware first PEQ playback verification.
-The PEQ audio engine and profile parser are unchanged. The abandoned security
-test is not included.
+This is one complete **Patchman v2.0** package for supported updates and first installations. All features are included. It does not download or install Walkman One.
 
-The public ZIP contains **Install**, **Remove**, this README, component
-information and checksums. No ReturnTo installer is included. Keep your previous
-working ZIP as a separate backup.
+The public ZIP contains **Install** and **Remove**, this README, a changelog, component information, checksums, third-party notices and **Source/Precise** for the standalone GPL coefficient helper. No ReturnTo installer is included. Keep the complete folders together and use only one action at a time.
 
-`SHA256SUMS.txt` checks the files inside the ZIP. The separate `.zip.sha256` file
-checks the ZIP download. `manifest.json` records the release and component hashes.
+The final installer keeps the contents-based staging method. It avoids rewriting identical installed files, checks every payload, enforces the expected permissions and keeps an audio confirmation only for the same audio build. Music, PEQ files, artist photos, saved sorting, cassette choice, channel-swap choice and PEQ-mode choice are preserved on a supported update.
+
+`SHA256SUMS.txt` checks the files inside the ZIP. The separate `.zip.sha256` file checks the download. `manifest.json` records component identities and the known issue. A build cannot remove the known-issue note from the README or installer notice.
 
 For maintainers, the source workspace build command is:
 
 ```sh
-bash outputs/Patchman-v1.5.1/build.sh
+bash outputs/Patchman-v2.0-Release/build.sh
 ```
 
-Users do not need WSL, a compiler or the source tree to run the Windows installer.
+End users do not need WSL, a compiler or the source tree to run the included Windows updater.
