@@ -1,7 +1,7 @@
 {
   "name": "Patchman",
-  "version": "1.5.1-stable",
-  "build": "nw-a55-v1.5.1-stable",
+  "version": "2.0",
+  "build": "nw-a55-v2.0-release",
   "target": "NW-A55 / Walkman One 3.02",
   "values": {
     "ORIGINAL_HAGO": "fe4adf07775dc447c18a22a63fb0b59168cce9159bfc509d122ae3d991248a85",
@@ -10,19 +10,19 @@
     "WRAPPER_SHA": "74715c1c09cdb0c7b034e4b3629eebb04ed49054748e4e60f6101c8f2e8d6e57",
     "BOOT_SHA": "80a34a619b77165ba66018cc845c7f0ba24b21774caab303c2264c2b4bf9323c",
     "LAUNCH_SHA": "7e9e4d9ac22a0998e40e7443acb443444e940efb5ea7499dd68e27c17769daac",
-    "BUILD_ID": "29531c4aef554c17a01bac2eea8d9f8d86201bb417673f40dafb67d59d6e0eeb",
-    "SHIM_SHA": "38d0fadda997b6b94c8785083436218d722dd1c4831d9c3ed8c20f04bedcdb5d",
-    "PROFILE_SHA": "590d77e4aa4ba1ce750a307283d31d3b41a6dbb8c79b3e711543393009b4ae5a",
+    "BUILD_ID": "c755602a011cdd43f561d6483aab00da3f15128b173e30beb30cf0d9f603dbb4",
+    "SHIM_SHA": "72d08be0d996d5d57b6c2633b307f149efc8fb14611962eebc72508e71771d90",
+    "PROFILE_SHA": "2da831bf65d391ffb332b2c19f2d1b58d0a54ca316c8a3ba5bcec59c84dc78bb",
     "SONY_PLAYER": "f515f75e48e84460c18707e5408c6c09c26a77a13deccdee23e220dc81f49124",
-    "BUNDLE_SIZE": "9672054",
-    "BUNDLE_SHA": "b489cac41aa27ebf53235b64b89069920a3a9bad5a6cdf2c0a8e6478293761c3",
+    "BUNDLE_SIZE": "9314504",
+    "BUNDLE_SHA": "5094e0ed6d3f7e8cd128a30e96eb8d93e4f4d504c25a445c5ee12377afdba780",
     "DATA_KIB": "4096",
-    "DATA_FALLBACK_KIB": "18788",
-    "FILES_KIB": "21440",
+    "DATA_FALLBACK_KIB": "19257",
+    "FILES_KIB": "21909",
     "PROBE_SHA": "651027e7d13f1d5752a21c9077633b406ff1fc250a5efa6fbb616996f3f82ea3",
-    "PAYLOAD_MEMBERS": "shim profile ui-helper guard panel queue-cache log-policy goto-navigator goto-logic goto-native goto-status goto-target audio-path audio-path-labels cassette preferences tape reels wrapper boot original-daemon original-boot gate year-shim year-builder year-view year-exec year-js year-status photo-view photo-component player launcher sort-panel topbar-batteryindicator topbar-batterystate topbar-headerlayout topbar-nativebatteryicon topbar-nativeglyph topbar-playbackglyph topbar-rightcluster topbar-speakerglyph continuous-title",
-    "CONTENTS_KIB": "10534",
-    "SYSTEM_KIB": "28500"
+    "PAYLOAD_MEMBERS": "shim profile ui-helper guard panel queue-cache log-policy goto-navigator goto-logic goto-native goto-status goto-target audio-path audio-path-labels cassette preferences tape reels wrapper boot original-daemon original-boot gate year-shim year-builder year-view year-exec year-js year-status photo-view photo-component player launcher sort-panel topbar-batteryindicator topbar-batterystate topbar-headerlayout topbar-nativebatteryicon topbar-nativeglyph topbar-playbackglyph topbar-rightcluster topbar-speakerglyph continuous-title cassette-art cassette-spool cassette-band cassette-info cassette-year cassette-logic stereo-swap-ui design-helper",
+    "CONTENTS_KIB": "10992",
+    "SYSTEM_KIB": "28969"
   },
   "playerHashes": [
     "04d9e3700173bbd92714318134dc955a1f8c949cf2613717d32d415da53ae7aa",
@@ -84,31 +84,31 @@
       "name": "shim",
       "destination": "$ROOT/libsony_peq.so",
       "mode": 755,
-      "sha256": "38d0fadda997b6b94c8785083436218d722dd1c4831d9c3ed8c20f04bedcdb5d"
+      "sha256": "72d08be0d996d5d57b6c2633b307f149efc8fb14611962eebc72508e71771d90"
     },
     {
       "name": "profile",
       "destination": "$ROOT/sony-peq-profile",
       "mode": 755,
-      "sha256": "590d77e4aa4ba1ce750a307283d31d3b41a6dbb8c79b3e711543393009b4ae5a"
+      "sha256": "2da831bf65d391ffb332b2c19f2d1b58d0a54ca316c8a3ba5bcec59c84dc78bb"
     },
     {
       "name": "ui-helper",
       "destination": "$ROOT/sony-peq-ui",
       "mode": 755,
-      "sha256": "d4a7936da4e8b6d1a389ef19db1b861f5eb897d33ed116e56c947e6c5b0ce5b0"
+      "sha256": "f6ec9770ff665cd1ad44a2cac48c76bcb3c60a49ce243744aaafcf2cecbd104e"
     },
     {
       "name": "guard",
       "destination": "$ROOT/boot.sh",
       "mode": 755,
-      "sha256": "41da865dd8395ffad28121d9ddd51eec5c79fe0ed1ab7d95bcc909b1b707ff0e"
+      "sha256": "9820b857cf0977d5a0d3bda10a91059ec30c1e93979fbef7a06ef9bddd93179a"
     },
     {
       "name": "panel",
       "destination": "$ROOT/ui/PeqPanel.qml",
       "mode": 644,
-      "sha256": "bf7f0e5915dbbdc08ef5c1117c516b9764bf014865b98d8a8631310b54c70039"
+      "sha256": "74a537e9ec6789eaf01ab83423c1acc7f0c59ededf5ee6b84a3080af201d82cc"
     },
     {
       "name": "queue-cache",
@@ -126,13 +126,13 @@
       "name": "goto-navigator",
       "destination": "$ROOT/ui/GoToNavigator_v11.qml",
       "mode": 644,
-      "sha256": "a0f8559b39b863b159ebe5031c92ba1e8a8f01451c96f146a85efd4b4ebb4469"
+      "sha256": "db71cc3bf96fc6a71ba9ef9c6084380ab4b806b3461466a97844d96bc7bea13f"
     },
     {
       "name": "goto-logic",
       "destination": "$ROOT/ui/GoToLogic_v11.js",
       "mode": 644,
-      "sha256": "154ef0af9f800570e840e5c94e918d719b37b703d959a6ba8b321d65596cdfde"
+      "sha256": "beeba98185303c8c14f2d2a20a6765d7b36ae9f2dddef4727f6e83858f50cec9"
     },
     {
       "name": "goto-native",
@@ -150,13 +150,13 @@
       "name": "goto-target",
       "destination": "$PM/goto-target",
       "mode": 755,
-      "sha256": "ba3e334a06ad58c2dff9c930e8835791c47902d1a9d5466d09603b706328a45d"
+      "sha256": "bb415cb01cc64162aebaf6cf925ab181714eea033fdfe5a328e550180d4a8ab1"
     },
     {
       "name": "audio-path",
       "destination": "$ROOT/ui/AudioPath.qml",
       "mode": 644,
-      "sha256": "8e8c5a32a04d398048455395c645bdf8120ccfafbf9365546205b001436f2135"
+      "sha256": "d9cda61d0753aa2de6268617f5e7ea5c7e60de1b23267fe0f2c69ccee4256106"
     },
     {
       "name": "audio-path-labels",
@@ -168,7 +168,7 @@
       "name": "cassette",
       "destination": "/system/vendor/sony-cassette/Cassette.qml",
       "mode": 644,
-      "sha256": "703280ff616da59ded809cc4403cb86ec7853d2b223c6066deb7cfd9af2b3c33"
+      "sha256": "2fc92907a2b1e97b7b876106819d66268142fd90e6ab75ed634703b30e8dbd6d"
     },
     {
       "name": "preferences",
@@ -180,7 +180,7 @@
       "name": "tape",
       "destination": "/system/vendor/sony-cassette/assets/tape.png",
       "mode": 644,
-      "sha256": "24b832295153a5891d9fe5ea8358de3d43844330457a81e9068b19aad35bfb36"
+      "sha256": "125ec34908b276b1b542a36c78e8be37b75735118bb6d1faf30e5ac5dd506fbb"
     },
     {
       "name": "reels",
@@ -228,7 +228,7 @@
       "name": "year-builder",
       "destination": "$PM/album-year-cache",
       "mode": 755,
-      "sha256": "152ba6169bf20f434fe1a7cb4f4dc7d53433a61cb9a0da0d9339359690725150"
+      "sha256": "12edfa31a0390edb1eb803d51c5d9b5b7c42fc2c37228af335b6a50e14c2c609"
     },
     {
       "name": "year-view",
@@ -270,7 +270,7 @@
       "name": "player",
       "destination": "$BIN/HgrmMediaPlayerApp.album-test",
       "mode": 755,
-      "sha256": "2678b8a55c696b72db7140dbaa834f91bfc675e691fa884562fe1635437562ea"
+      "sha256": "0275801b4582dfa3ec3826a9b4a1843aac8de23243d29573663d271973d7c8f6"
     },
     {
       "name": "launcher",
@@ -337,6 +337,54 @@
       "destination": "$ROOT/ui/ContinuousTitle.qml",
       "mode": "644",
       "sha256": "f9fa5582fbdc7ca0a0069f356b714a68b667571e861f6496f5ba15898e1de64f"
+    },
+    {
+      "name": "cassette-art",
+      "destination": "/system/vendor/sony-cassette/CassetteArt.qml",
+      "mode": "644",
+      "sha256": "135b922949660491a1c4953e51970ba87d9a49f839ed0148d93e12b9e2c1a878"
+    },
+    {
+      "name": "cassette-spool",
+      "destination": "/system/vendor/sony-cassette/CassetteReel.qml",
+      "mode": "644",
+      "sha256": "984aeadce04fcb83caa627d1d454304fdf819f56bf938fca2cb64631523e9fd5"
+    },
+    {
+      "name": "cassette-band",
+      "destination": "/system/vendor/sony-cassette/CassetteTapeWindow.qml",
+      "mode": "644",
+      "sha256": "86bfbb1cb8aa69a518f3d1bc1198857d6b78abc9616f474ce186a073bc589b0d"
+    },
+    {
+      "name": "cassette-info",
+      "destination": "/system/vendor/sony-cassette/CassetteInfo.qml",
+      "mode": "644",
+      "sha256": "ff139665d3b5f65c3b3fa27801bc0fccdbeced3b3c737082089154ee45eb92ca"
+    },
+    {
+      "name": "cassette-year",
+      "destination": "/system/vendor/sony-cassette/YearLookup.qml",
+      "mode": "644",
+      "sha256": "e0eb6fa13fa227b28fc43a62effcdad096b2cf13c1e2c51eda081fb03b572274"
+    },
+    {
+      "name": "cassette-logic",
+      "destination": "/system/vendor/sony-cassette/CassetteLogic.js",
+      "mode": "644",
+      "sha256": "b7e0836fbb2599f68bbf395a613baa8bbb966e6e2d38bb4bd23c0dc6842a8b07"
+    },
+    {
+      "name": "stereo-swap-ui",
+      "destination": "$ROOT/ui/StereoSwap.qml",
+      "mode": 644,
+      "sha256": "3f67f19339d907fc049a228c9e926e3f86963ec5b9bcd7d61a542395fbdeaeb8"
+    },
+    {
+      "name": "design-helper",
+      "destination": "$ROOT/sony-peq-design",
+      "mode": 755,
+      "sha256": "0dce1d029864aee113ecdd75888ef2bb78f19e719818e49982c04c93093adc60"
     }
   ],
   "resources": [
@@ -350,16 +398,16 @@
       "name": "unit-info",
       "offset": 6666790,
       "slot": 2319,
-      "used": 1558
+      "used": 1557
     },
     {
       "name": "main",
       "offset": 6363273,
       "slot": 6092,
-      "used": 5746
+      "used": 5861
     }
   ],
-  "release_date": "2026-11-22",
+  "release_date": "2026-11-27",
   "topbar_resources": [
     {
       "offset": 6287318,
@@ -401,21 +449,90 @@
     {
       "offset": 6666790,
       "slot": 2319,
-      "used": 1558
+      "used": 1557
     }
   ],
-  "baseline_zip_sha256": "defa2b99758edc4e7dcd1da9bdf4e5196efc6152bc6dc639b7c052d86a7e3a78",
-  "release": {
-    "public_folders": [
-      "Install",
-      "Remove"
+  "baseline_zip_sha256": "14c75157aeb6d49d57eb4526764ba5378aa7ed94f493f75904660b3e3de6f9cf",
+  "cassette_theme": {
+    "name": "Custom METALLIC",
+    "source": "complete AI-edited CD-free prototype; no localized patch composition",
+    "tape_sha256": "125ec34908b276b1b542a36c78e8be37b75735118bb6d1faf30e5ac5dd506fbb",
+    "background_size": [
+      800,
+      480
     ],
-    "unit_information": "Patchman v1.5.1",
-    "upg_sha256": {
-      "Install/Data/Device/NW_WM_FW.UPG": "a62bbcf0caab94140b13e09077fd71c315a4f29ce632a11422f7b515739cc736",
-      "Remove/Data/Device/NW_WM_FW.UPG": "803d6c42ff1cb7927ba08d5c64b71cfa203c89b368e76353378f40bd5ab0a8b0"
+    "reels_asset": "unchanged Wampy atlas, central window only",
+    "animation": "98px circular spools and bounded central tape window share one 55ms clock"
+  },
+  "cassette_preview": {
+    "background": "approved blank 800x480 prototype; right disc removed",
+    "animation": "two circular spools plus original central Wampy tape motion",
+    "unit_information": "Patchman v2.0",
+    "data": "metadata prepared before HOLD; native queue remaining"
+  },
+  "v2_resources": [
+    {
+      "name": "playlist-tracks",
+      "offset": 6534394,
+      "slot": 4652,
+      "used": 4289
     },
-    "device_verification": "author confirmed installation and updated UI on NW-A55; clean first install and every charging condition not separately device-tested",
-    "source_snapshot_note": "See docs/BUILD.md: original firmware and assets excluded; exact B6 metadata-helper source not recovered."
+    {
+      "name": "unit-info",
+      "offset": 6666790,
+      "slot": 2319,
+      "used": 1557
+    }
+  ],
+  "stereo_swap": {
+    "default": "off",
+    "control": "/data/sony-peq/runtime/stereo-swap.txt",
+    "source": "stable PEQ shim plus PCM slot swap",
+    "device_verification": "required",
+    "settings_resource": {
+      "offset": 6593556,
+      "slot": 4859,
+      "used": 3564
+    },
+    "audio_path": "Saved configuration: ON (configured), OFF or Unknown; no claim of actual processing"
+  },
+  "known_issues": [
+    {
+      "feature": "Add to Playlist",
+      "problem": "May freeze before the playlist selection screen; the player may restart",
+      "status": "unresolved"
+    }
+  ],
+  "installer_optimizations": [
+    "skip copying identical regular destination files while enforcing owner/mode",
+    "retain confirmation only for identical audio build identity",
+    "print separate first-audio versus already-confirmed instructions",
+    "keep proven contents-based extraction and preflight checks"
+  ],
+  "peq_design": {
+    "default": "classic",
+    "control": "/data/sony-peq/runtime/peq-design.txt",
+    "phase": "minimum",
+    "source": {
+      "repository": "https://github.com/StartSWest/FluidEQ",
+      "commit": "eb18ca0107fa035d5d01ea9535601c5539e21617",
+      "license": "GPL-3.0-or-later",
+      "files": {
+        "LICENSE": "1b3782ccad7b8614100cda30d3faf42fc39f2e97932908c543005053b654ca68",
+        "native/dsp-core/src/biquad.cpp": "6de937b36caec03ab473aaf229039930096923af20a6837b8d3ac22b993a7ef5",
+        "native/dsp-core/src/biquad_matched.cpp": "85ef93bf1377c81ef9f8be6f1bb62e8e624d1648395619487948ababcb517921",
+        "native/dsp-core/tests/biquad_matched_test.cpp": "7032ca0a7a7e5c24ffcbec182fc330f3d9a2d53e71ca8fd1b0c142864028077a",
+        "native/dsp-core/include/fluideq/biquad.h": "87e9cabdbbe3ce936a1b4651fea18f08d08ebef6f043b07a66528cb3411c9e19",
+        "src/renderer/dsp/biquad.ts": "b75e2dcb989b37543478fb26c9360ff4e46a30a0659a027bbbcf7499935d6ad0",
+        "src/renderer/dsp/biquadMatched.ts": "10cb49c932f822d5003205db946c702664301e2388d4f15469db457934053b8f"
+      }
+    },
+    "audio_shim_unchanged": true,
+    "device_verification": "Wired operation reported working by author; final package and fresh physical installation not separately device-tested"
+  },
+  "promotion": {
+    "source_zip_sha256": "d3f067a3af6a8c58ac92e560acb9b5f46b27ad3feb88be35e6a6efe1926ff618",
+    "payload": "confirmed Precise features; only Audio Path mode label updated",
+    "audio_identity": "unchanged; existing confirmation retained"
   }
 }

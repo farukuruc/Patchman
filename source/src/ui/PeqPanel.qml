@@ -9,6 +9,7 @@ Rectangle {
     property bool eqEnabled: false
     property bool backendReady: false
     property string selected: ""
+    property string designMode: "classic"
     property string message: ""
     property string pendingId: ""
     property int serial: 0
@@ -35,7 +36,7 @@ Rectangle {
         if (busy) return
         pendingId = "p" + Date.now() + "-" + (++serial)
         var body = pendingId + "\n" + command + "\n"
-        if (command === "load") body += name + "\n"
+        if (command === "load" || command === "mode") body += name + "\n"
         busy = true
         message = "Applying..."
         attempts = 0
@@ -66,6 +67,7 @@ Rectangle {
                 panel.eqEnabled = state.enabled
                 panel.backendReady = state.backendReady
                 panel.selected = state.selected
+                panel.designMode = state.designMode
                 panel.profiles = state.profiles
                 panel.pollStop()
                 panel.message = !state.ok ? state.error : (!state.backendReady ? "PEQ backend unavailable. Check the PEQ log." : "")
@@ -117,16 +119,31 @@ Rectangle {
         color: "#dddddd"; font.family: panel.fontFamily; font.pixelSize: 20; wrapMode: Text.WrapAnywhere
         maximumLineCount: 3; elide: Text.ElideRight; verticalAlignment: Text.AlignVCenter
     }
-    Text { x: 20; y: 180; width: parent.width - 150; height: 40; text: "Load profile (.txt)"; color: "white"; font.family: panel.fontFamily; font.pixelSize: 22; verticalAlignment: Text.AlignVCenter }
+    Row {
+        x: 20; y: 174; width: parent.width - 40; height: 46; spacing: 10
+        Repeater {
+            model: ["classic", "precise"]
+            delegate: Rectangle {
+                objectName: "peqDesign_" + modelData
+                width: (panel.width - 50) / 2; height: 46
+                color: panel.designMode === modelData ? "#333333" : "#111111"
+                border.color: panel.designMode === modelData ? "white" : "#666666"
+                opacity: panel.busy ? 0.5 : 1
+                Text { anchors.centerIn: parent; text: modelData === "classic" ? "Classic" : "Precise"; color: "white"; font.family: panel.fontFamily; font.pixelSize: 20 }
+                MouseArea { anchors.fill: parent; enabled: !panel.busy && panel.backendReady; onClicked: panel.request("mode", modelData) }
+            }
+        }
+    }
+    Text { x: 20; y: 238; width: parent.width - 150; height: 40; text: "Load profile (.txt)"; color: "white"; font.family: panel.fontFamily; font.pixelSize: 22; verticalAlignment: Text.AlignVCenter }
     Rectangle {
-        x: parent.width - 120; y: 178; width: 100; height: 42
+        x: parent.width - 120; y: 236; width: 100; height: 42
         color: "#181818"; border.color: "#888888"
         Text { anchors.centerIn: parent; text: "Refresh"; color: "white"; font.family: panel.fontFamily; font.pixelSize: 18 }
         MouseArea { anchors.fill: parent; enabled: !panel.busy; onClicked: panel.request("refresh", "") }
     }
     ListView {
         id: profileList
-        x: 20; y: 234; width: parent.width - 40; height: Math.max(0, parent.height - y - 100)
+        x: 20; y: 292; width: parent.width - 40; height: Math.max(0, parent.height - y - 100)
         clip: true; model: panel.profiles; spacing: 6
         boundsBehavior: Flickable.StopAtBounds
         delegate: Rectangle {

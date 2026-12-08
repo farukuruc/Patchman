@@ -48,6 +48,35 @@ static void photo(FILE*f,const char*directory,const char*artist,unsigned id,unsi
   fputc('"',f);return;
  }
 }
+/* A playlist entry is not necessarily a native track object ID. This optional
+ * index resolves an album year from exact track-artist and album metadata.
+ * Conflicting editions/years are omitted instead of guessed. */
+static void metadata_years(sqlite3 *db,FILE *out){
+ sqlite3_stmt *st=NULL;char *body=NULL;size_t bytes=0;FILE *f=open_memstream(&body,&bytes);
+ int rc=SQLITE_ERROR,bad=!f;unsigned count=0;
+ const char *sql="SELECT ar.value,al.value,MIN(CASE WHEN CAST(ry.value AS INTEGER) BETWEEN 1000 AND 2999 THEN CAST(ry.value AS INTEGER) END),MAX(CASE WHEN CAST(ry.value AS INTEGER) BETWEEN 1000 AND 2999 THEN CAST(ry.value AS INTEGER) END) FROM object_body ob JOIN artists ar ON ar.id=ob.artist_id JOIN albums al ON al.id=ob.album_id LEFT JOIN releaseyears ry ON ry.id=ob.releaseyear_id WHERE ob.media_type=1 GROUP BY ar.value,al.value";
+ if(f&&sqlite3_prepare_v2(db,sql,-1,&st,NULL)==SQLITE_OK){
+  while((rc=sqlite3_step(st))==SQLITE_ROW){
+   const char *artist=(const char*)sqlite3_column_text(st,0),*album=(const char*)sqlite3_column_text(st,1);
+   int low=sqlite3_column_int(st,2),high=sqlite3_column_int(st,3);
+   if(!artist||!*artist||!album||!*album||low<1000||low>2999||low!=high)continue;
+   size_t an=strlen(artist),bn=strlen(album);
+   if(an>4096||bn>4096){bad=1;break;}
+   if(strchr(artist,31)||strchr(album,31)||an!=(size_t)sqlite3_column_bytes(st,0)||bn!=(size_t)sqlite3_column_bytes(st,1))continue;
+   char *key=malloc(an+bn+2);if(!key){bad=1;break;}
+   memcpy(key,artist,an);key[an]=31;memcpy(key+an+1,album,bn+1);
+   if(count++)fputc(',',f);string(f,key);fprintf(f,":%d",low);free(key);
+   if(ftell(f)>1024*1024){bad=1;break;}
+  }
+ }
+ if(f){if(ferror(f))bad=1;if(fclose(f))bad=1;}
+ if(st)sqlite3_finalize(st);
+ if(rc==SQLITE_DONE&&!bad){
+  fprintf(out,"var metadataYears={%s};\nfunction metadataYear(artist,album){var v=metadataYears[String(artist)+\"\\u001f\"+String(album)];return typeof v===\"number\"&&v>=1000&&v<=2999?String(v):\"\"}\n",body);
+  printf("Metadata album-year lookup ready: %u unambiguous artist/album names\n",count);
+ }else fputs("function metadataYear(artist,album){return \"\"}\n",out);
+ free(body);
+}
 static int build(const char*dbpath,const char*dir,const char*photos){
  sqlite3*db=NULL;sqlite3_stmt*st=NULL;struct timespec start;clock_gettime(CLOCK_MONOTONIC,&start);
  int ok=0,rc=sqlite3_open_v2(dbpath,&db,SQLITE_OPEN_READONLY|SQLITE_OPEN_NOMUTEX,NULL);
@@ -84,6 +113,7 @@ static int build(const char*dbpath,const char*dir,const char*photos){
   if(bin&&jf){
    memcpy(bin,&header,sizeof header);memcpy(bin+sizeof header,records,count*sizeof *records);
    fprintf(jf,".pragma library\nvar artistIds={%s}\nvar years={%s}\nvar artistPhotos={%s}\nfunction photo(name){var id=artistIds[\"$\"+name],v=artistPhotos[\"$\"+id];return typeof v===\"string\"?v:\"\"}\nfunction year(artist,album){var id=artistIds[\"$\"+artist],n=Number(album),v=years[\"$\"+id+\":\"+n];return typeof v===\"number\"&&v>=1000&&v<=2999?String(v):\"\"}\n",names,years,images);
+   metadata_years(db,jf);
    int js_bad=ferror(jf);if(fclose(jf))js_bad=1;jf=NULL;
    if(!js_bad&&!save(dir,"album-years.bin",bin,bytes)&&!save(dir,"AlbumYearCache.js",js,js_size)){ok=1;printf("Native album-year snapshot ready: %u artist/album pairs, %u optional artist photos\n",count,photo_count);}
   }

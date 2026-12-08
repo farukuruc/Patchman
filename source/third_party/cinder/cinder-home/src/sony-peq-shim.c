@@ -51,6 +51,7 @@
 #include <sys/socket.h>
 #include <sys/syscall.h>
 #include <sys/types.h>
+#include <sys/stat.h>
 #include <sys/uio.h>
 #include <sys/un.h>
 #include <time.h>
@@ -61,6 +62,7 @@
 #include "rgain.h"
 #include "filter_chain.h"
 #include "mono_sum.h"
+#include "swap_channels.h"
 #include "soundscape.h"
 #include "../../cinder-aac/src/pcm_rate.h"
 
@@ -178,6 +180,39 @@ static int mono_on(void)
         g_flag_on = on;
     }
     return g_flag_on;
+}
+
+/* Independent persistent switch. A missing/invalid flag means normal stereo. */
+static pthread_mutex_t g_swap_lock=PTHREAD_MUTEX_INITIALIZER;
+static long long g_swap_checked=-1000000;
+static int g_swap_enabled=0;
+static int swap_on(void)
+{
+    int saved_errno=errno;
+    if (pthread_mutex_trylock(&g_swap_lock)==0) {
+        struct timespec ts;
+        if (clock_gettime(CLOCK_MONOTONIC,&ts)==0) {
+            long long now=(long long)ts.tv_sec*1000+ts.tv_nsec/1000000;
+            if (now-g_swap_checked>=250) {
+                g_swap_checked=now;
+                int enabled=0;
+                int fd=(int)syscall(SYS_open,CINDER_MONO_DIR "/stereo-swap.txt",O_RDONLY|O_CLOEXEC|O_NOFOLLOW|O_NONBLOCK);
+                if (fd>=0) {
+                    struct stat status;
+                    char value[3];
+                    if (fstat(fd,&status)==0 && S_ISREG(status.st_mode) && status.st_size==2 &&
+                        syscall(SYS_read,fd,value,sizeof value)==2 && value[0]=='1' && value[1]=='\n') enabled=1;
+                    syscall(SYS_close,fd);
+                }
+                if (enabled!=__atomic_load_n(&g_swap_enabled,__ATOMIC_RELAXED)) mlog("stereo channel swap %s",enabled?"ON":"off");
+                __atomic_store_n(&g_swap_enabled,enabled,__ATOMIC_RELAXED);
+            }
+        }
+        pthread_mutex_unlock(&g_swap_lock);
+    }
+    int enabled=__atomic_load_n(&g_swap_enabled,__ATOMIC_RELAXED);
+    errno=saved_errno;
+    return enabled;
 }
 
 /* ── crossfeed (crossfeed.h) ─────────────────────────────────────────────────────────────────────
@@ -659,7 +694,8 @@ long snd_pcm_writei(void* pcm, const void* buf, unsigned long frames)
     const int32_t rg = rg_target();
     const int gain = rg_busy(&g_rg_jack, rg);
     const int eq = eq_on();
-    if (!mono && !amb && !xf && !gain && !eq) return jack_write(pcm, buf, frames);
+    const int swap = swap_on();
+    if (!mono && !amb && !xf && !gain && !eq && !swap) return jack_write(pcm, buf, frames);
 
     pcm_info info = { NULL, 0, 0, 0, 1 };
     int said = 1;
@@ -688,7 +724,8 @@ long snd_pcm_writei(void* pcm, const void* buf, unsigned long frames)
     const int mixed = amb && !dop && amb_mix(&g_amb_jack, out, frames, info.fmt, info.ch, info.rate, "jack");
     if (!said && mono) mlog("jack: pcm %p fmt %d — %s", pcm, info.fmt, summed ? "summing" : "DSD over PCM, left alone");
     if (!said && amb && !info.rate) mlog("jack: pcm %p — rate never seen, no soundscape on it", pcm);
-    return jack_write(pcm, (scaled || equalised || summed || crossed || mixed) ? out : buf, frames);
+    const int swapped = swap && !dop && pm_swap_pcm(out, frames, info.fmt, info.ch);
+    return jack_write(pcm, (scaled || equalised || summed || crossed || mixed || swapped) ? out : buf, frames);
 }
 
 /* ── Bluetooth: the transmitter socket ───────────────────────────────────────────────────────── */
@@ -782,7 +819,7 @@ static void bt_commit(int fd, unsigned gen, const uint8_t* in, size_t n_avail, s
 }
 
 /* What this write wants besides any sum. */
-typedef struct { int xf; int gain; int32_t rg; int eq; } bt_fx;
+typedef struct { int xf; int gain; int32_t rg; int eq; int swap; } bt_fx;
 static void bt_mix_frames(void* ctx, uint8_t* p, size_t n, uint32_t rate)
 {
     const bt_fx* fx = (const bt_fx*)ctx;
@@ -790,6 +827,7 @@ static void bt_mix_frames(void* ctx, uint8_t* p, size_t n, uint32_t rate)
     if (fx->eq) (void)eq_apply(&g_eq_bt, &g_eq_said_bt, p, n, CM_FMT_S16_LE, 2, rate, "bt");
     if (fx->xf) (void)xf_apply(&g_xf_bt, p, n, CM_FMT_S16_LE, rate, "bt");
     (void)amb_mix(&g_amb_bt, p, n, CM_FMT_S16_LE, 2, rate, "bt");
+    if (fx->swap) (void)pm_swap_pcm(p,n,CM_FMT_S16_LE,2);
 }
 
 /* ── Bluetooth: does the PCM reach the transmitter on time? (2026-10-05) ───────────────────────
@@ -869,16 +907,16 @@ static ssize_t bt_send(int fd, const void* buf, size_t n, ssize_t (*sendfn)(int,
     const int mono = mono_on();
     const int amb = amb_poll();
     const int32_t rg = rg_target();
-    bt_fx fx = { !mono && xf_on(), rg_busy(&g_rg_bt, rg), rg, eq_on() };
+    bt_fx fx = { !mono && xf_on(), rg_busy(&g_rg_bt, rg), rg, eq_on(), swap_on() };
     const uint8_t* in = (const uint8_t*)buf;
     const void* to_send = buf;
     int said_now = 0;
-    if ((mono || amb || fx.xf || fx.gain || fx.eq) && (st.mode == CM_BT_PCM || st.mode == CM_BT_FRAMES)) {
+    if ((mono || amb || fx.xf || fx.gain || fx.eq || fx.swap) && (st.mode == CM_BT_PCM || st.mode == CM_BT_FRAMES)) {
         uint8_t* out = scratch(n);
         if (out) {
             cm_bt_stream tmp = st;
             const cm_mix mix = { bt_mix_frames, &fx };
-            cm_bt_walk(&tmp, in, n, n, out, mono, (amb || fx.xf || fx.gain || fx.eq) ? &mix : NULL, NULL);
+            cm_bt_walk(&tmp, in, n, n, out, mono, (amb || fx.xf || fx.gain || fx.eq || fx.swap) ? &mix : NULL, NULL);
             to_send = out;
             if (!said && mono && tmp.mode == CM_BT_PCM && tmp.channels == 2) {
                 mlog("bt: fd %d — summing", fd);

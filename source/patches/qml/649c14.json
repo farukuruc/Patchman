@@ -1,6 +1,6 @@
 {
   "before_sha256": "cb0dd8ce10a7b07cd334fecee49b8333d42990f1b604eb14429bd98cbcc904ed",
-  "after_sha256": "2559baa02eb6beb852ba5c1be7bf326436c183e7e58e989c84a131036d000181",
+  "after_sha256": "f9fb2dad9fda9f5127123e612ff213c67c4ccf921e57cfdf970b54bd61d5be17",
   "edits": [
     {
       "start": 0,
@@ -9,18 +9,13 @@
     },
     {
       "start": 12,
-      "delete": 775,
+      "delete": 0,
       "insert": [
         "ScreenBase{\n",
         "Rectangle{\n",
         "anchors.fill:parent\n",
-        "color:viewstyle.bgcolor.D1\n"
-      ]
-    },
-    {
-      "start": 788,
-      "delete": 0,
-      "insert": [
+        "color:viewstyle.bgcolor.D1\n",
+        "}\n",
         "id:rootSetting\n",
         "function closePeqPanel(){\n",
         "if(sortPanelLoader.active){\n",
@@ -360,6 +355,17 @@
         "onPressedYPosition:rootSetting.pressedYPosition(posY)\n",
         "onMovedYPosition:rootSetting.movingYPosition(posY)\n",
         "}\n",
+        "Loader{\n",
+        "width:parent.width\n",
+        "source:\"file:///system/vendor/sony-peq/ui/StereoSwap.qml\"\n",
+        "onLoaded:item.settingsScreen=rootSetting\n",
+        "}\n"
+      ]
+    },
+    {
+      "start": 13,
+      "delete": 774,
+      "insert": [
         "SettingItemCheckbox{\n",
         "visible:hasFeatureClearAudio\n",
         "title:qsTr(\"020063\")+ viewstyle.empty_string\n",
@@ -371,8 +377,13 @@
         "onEdgeReleased:rootSetting.onReleased()\n",
         "onEdgeCanceled:rootSetting.onReleased()\n",
         "onPressedYPosition:rootSetting.pressedYPosition(posY)\n",
-        "onMovedYPosition:rootSetting.movingYPosition(posY)\n",
-        "}\n",
+        "onMovedYPosition:rootSetting.movingYPosition(posY)\n"
+      ]
+    },
+    {
+      "start": 788,
+      "delete": 0,
+      "insert": [
         "SettingItemCheckbox{\n",
         "visible:hasFeatureSourceDirect\n",
         "title:qsTr(\"020059\")+ viewstyle.empty_string\n",

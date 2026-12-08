@@ -11,6 +11,9 @@ Rectangle {
     property string selectedProfile: "Unknown"
     property string preamp: "Unknown"
     property string peqState: "Unknown"
+    property string peqDesign: "Unknown"
+    property string peqDisplay: peqState + " / " + peqDesign
+    property string stereoSwapState: "Unknown"
     property bool reading: false
     property int generation: 0
     property var pendingReads: []
@@ -61,6 +64,13 @@ Rectangle {
         if (!visible || reading) return
         reading = true
         var epoch = ++generation
+        stereoSwapState = "Unknown"
+        read(runtimeUrl + "stereo-swap.txt", epoch, function(value) {
+            panel.stereoSwapState = value === "1\n" ? "ON (configured)" : value === "0\n" ? "OFF" : "Unknown"
+        })
+        peqDesign = "Unknown"
+        read(runtimeUrl + "peq-design.txt", epoch, function(value) {
+            panel.peqDesign = value === "precise\n" ? "Precise" : value === "classic\n" ? "Classic" : "Unknown"
         read(profilesUrl + "active.txt", epoch, function(text) {
             var name = text.replace(/^\uFEFF/, "").trim()
             var nextProfile = validName(name) ? name : name.toLowerCase() === "off" ? "None (PEQ off)" : "Unknown"
@@ -85,6 +95,7 @@ Rectangle {
                     finish()
                 })
             })
+        })
         })
     }
     onVisibleChanged: {
@@ -114,9 +125,10 @@ Rectangle {
                 model: [
                     {label: "SONY FORMAT INFO", value: panel.sourceFormat},
                     {label: "DIRECT SOURCE", value: panel.directSource},
-                    {label: "PARAMETRIC EQ", value: panel.peqState},
+                    {label: "PARAMETRIC EQ", value: panel.peqDisplay},
                     {label: "SELECTED PROFILE", value: panel.selectedProfile},
                     {label: "PROFILE PREAMP", value: panel.preamp},
+                    {label: "STEREO CHANNEL SWAP", value: panel.stereoSwapState},
                     {label: "OUTPUT CONNECTION", value: panel.outputDevice}
                 ]
                 delegate: Item {
@@ -128,7 +140,7 @@ Rectangle {
             Text { width: parent.width; text: panel.trackTitle; textFormat: Text.PlainText; color: "#aaaaaa"; font.family: panel.fontFamily; font.pixelSize: 19; wrapMode: Text.WordWrap; maximumLineCount: 2; elide: Text.ElideRight }
             Text {
                 width: parent.width
-                text: "Format text is reported by Sony. Output stream format is not verified. PEQ status shows configuration, not proof of live processing."
+                text: "Format text is reported by Sony. Output stream format is not verified. PEQ and channel swap show configuration, not proof of live processing. Channel swap does not apply to DSD/DoP."
                 color: "#aaaaaa"; font.family: panel.fontFamily; font.pixelSize: 16; wrapMode: Text.WordWrap
             }
         }

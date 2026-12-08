@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/StartSWest/FluidEQ",
+  "commit": "eb18ca0107fa035d5d01ea9535601c5539e21617",
+  "license": "GPL-3.0-or-later",
+  "files": {
+    "LICENSE": "1b3782ccad7b8614100cda30d3faf42fc39f2e97932908c543005053b654ca68",
+    "native/dsp-core/src/biquad.cpp": "6de937b36caec03ab473aaf229039930096923af20a6837b8d3ac22b993a7ef5",
+    "native/dsp-core/src/biquad_matched.cpp": "85ef93bf1377c81ef9f8be6f1bb62e8e624d1648395619487948ababcb517921",
+    "native/dsp-core/tests/biquad_matched_test.cpp": "7032ca0a7a7e5c24ffcbec182fc330f3d9a2d53e71ca8fd1b0c142864028077a",
+    "native/dsp-core/include/fluideq/biquad.h": "87e9cabdbbe3ce936a1b4651fea18f08d08ebef6f043b07a66528cb3411c9e19",
+    "src/renderer/dsp/biquad.ts": "b75e2dcb989b37543478fb26c9360ff4e46a30a0659a027bbbcf7499935d6ad0",
+    "src/renderer/dsp/biquadMatched.ts": "10cb49c932f822d5003205db946c702664301e2388d4f15469db457934053b8f"
+  }
+}

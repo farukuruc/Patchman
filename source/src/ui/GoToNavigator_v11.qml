@@ -36,7 +36,7 @@ Item {
         // Diagnostics must never throw into a navigation property-change handler.
         try{
             var s=snapshot?snapshot():null
-            pendingStatus=JSON.stringify({version:1,build:"1.1-stable",stage:stage,destination:destination,message:message,detail:diagnosticDetail,screen:s?String(s.screen):"",title:s&&s.current&&s.current.title?String(s.current.title):"",entryId:original?original.entry_id:null,albumId:target?target.albumId:null,albumArtistId:target?target.albumArtistId:null,cursor:cursor,count:nativeRowCount()})
+            pendingStatus=JSON.stringify({version:1,build:"2.0-playlist",stage:stage,destination:destination,message:message,detail:diagnosticDetail,screen:s?String(s.screen):"",title:s&&s.current&&s.current.title?String(s.current.title):"",entryId:original?original.entry_id:null,requestId:requestId,metadata:original?original.meta_data:null,albumId:target?target.albumId:null,albumArtistId:target?target.albumArtistId:null,cursor:cursor,count:nativeRowCount()})
             flushStatus()
         }catch(e){statusError=String(e)}
     }
@@ -68,7 +68,7 @@ Item {
         destination=kind;stage="query";started=Date.now();requestId="n"+started+"-"+original.entry_id
         var command=new XMLHttpRequest();commandXhr=command
         command.onreadystatechange=function(){if(command.readyState===XMLHttpRequest.DONE)commandXhr=null}
-        command.open("PUT",runtimeUrl+"goto-target-command");command.send(requestId+"\n"+original.entry_id)
+        command.open("PUT",runtimeUrl+"goto-target-command");command.send(requestId+"\n"+original.entry_id+"\n"+encodeURIComponent(original.meta_data.play_title||"")+"\n"+encodeURIComponent(original.meta_data.artist_name||"")+"\n"+encodeURIComponent(original.meta_data.album_name||""))
         tick.start()
     }
     function acceptMetadata(data){
@@ -87,7 +87,7 @@ Item {
             reading=false;xhr=null
             try{acceptMetadata(JSON.parse(q.responseText))}catch(e){}
         }
-        q.open("GET",runtimeUrl+"goto-target.json");q.send()
+        q.open("GET",runtimeUrl+"goto-target-navigation.json?r="+Date.now());q.send()
     }
     function scan(s,kind){
         if(!s.current || !s.current.list)return null
@@ -97,7 +97,7 @@ Item {
         var count=rows.items.count
         if(!count)return null
         if(count>20000){fail("Library list is too large for this trial.");return null}
-        var expected=kind==="artist"?Logic.artistCover(target):kind==="album"?Logic.albumCover(target):Number(target.entryId)
+        var expected=kind==="artist"?Logic.artistCover(target):kind==="album"?Logic.albumCover(target):Logic.trackCover(target)
         var expectedName=kind==="artist"?target.albumArtist:kind==="album"?target.album:target.title
         var end=Math.min(cursor+8,count)
         for(var i=cursor;i<end;i++){

@@ -32,3 +32,11 @@ apply to their respective code. They are not relicensed by Patchman.
 No blanket license for all independently authored Patchman files is selected by
 this export. Publishing source for review is not a claim that every file is
 available under one unrestricted license.
+
+## FluidEQ
+
+Copyright (C) 2026 Ivan Carmenates Garcia.
+The standalone sony-peq-design program and pinned FluidEQ sources use GPL-3.0-or-later. Full source and license accompany this test. They are not linked into the Cinder-derived executables.
+
+Source: https://github.com/StartSWest/FluidEQ
+Pinned commit: eb18ca0107fa035d5d01ea9535601c5539e21617

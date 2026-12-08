@@ -6,6 +6,8 @@ function validTarget(data,playing){
     if(data.resolution==="exact"){if(object!==id)return false}
     else if(data.resolution==="native-type-0x1-candidate"){
         if(Math.floor(id/268435456)!==1 || object!==id%268435456)return false
+    }else if(data.resolution==="playlist-metadata-exact"){
+        if(Math.floor(id/268435456)!==3 || !isFinite(object) || Math.floor(object)!==object || object<=0 || object>=268435456 || data.nativeTrackId!==268435456+object)return false
     }else return false
     if(typeof data.album!=="string" || !data.album || typeof data.albumArtist!=="string" || !data.albumArtist)return false
     if(!m.play_title || !m.album_name || !m.artist_name)return false
@@ -15,8 +17,9 @@ function validTarget(data,playing){
 function key(id){return typeof id==="number" && isFinite(id) && Math.floor(id)===id && id>0 && id<=16777215}
 function artistCover(target){return 2214592512+target.albumArtistId}
 function albumCover(target){return 2164260864+target.albumId}
+function trackCover(target){return target.resolution==="playlist-metadata-exact"?target.nativeTrackId:Number(target.entryId)}
 function findRow(kind,target,rows,hasAll){
-    var expected=kind==="artist"?artistCover(target):kind==="album"?albumCover(target):Number(target.entryId)
+    var expected=kind==="artist"?artistCover(target):kind==="album"?albumCover(target):trackCover(target)
     var name=kind==="artist"?target.albumArtist:kind==="album"?target.album:target.title
     var found=-1
     for(var i=0;i<rows.length;i++){

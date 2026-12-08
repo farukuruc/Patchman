@@ -35,7 +35,10 @@ fn disable(output: &Path) -> Result<(), String> {
 }
 
 fn write_control(profile: &hp_eq::Profile, output: &Path) -> Result<(), String> {
-    let body = hp_eq::control(profile);
+    let body = render_design(profile, &design_mode(output)?)?;
+    write_control_text(&body, output)
+}
+fn write_control_text(body: &str, output: &Path) -> Result<(), String> {
     if body.is_empty() {
         return Err("profile produced no filters".into());
     }

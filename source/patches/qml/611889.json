@@ -1,6 +1,6 @@
 {
   "before_sha256": "7e9ea4e5969b25d8fb2ce9757c549b7d5a212ba521cd5268d4e12668c8102fc7",
-  "after_sha256": "0f649ec5530b5dc058d1e7f2c9c2df470e540fb2767d3afc11c1d7bf1d134838",
+  "after_sha256": "34d64c09089f03b2a90501badc955cfa3e7bbe5d2a4ab9532d7fdddc73a3ae8b",
   "edits": [
     {
       "start": 0,
@@ -1278,6 +1278,7 @@
         "anchors.fill:parent\n",
         "z:100000\n",
         "source:\"file:///system/vendor/sony-cassette/Cassette.qml\"\n",
+        "onLoaded:{item.infoSnapshot=cassetteMainWindow.cassetteInfoSnapshot}\n",
         "onStatusChanged:cassetteDiagnosticTimer.restart()\n",
         "}\n",
         "Binding{\n",
@@ -1298,6 +1299,7 @@
       "start": 10,
       "delete": 1448,
       "insert": [
+        "function cassetteInfoSnapshot(){var p=screenController.properties,g=gridArea.cache;return {clock:p.MusicPlayer||null,clocks:[cassetteMetadataSource,g.MusicPlayer,p.MusicPlayerSpectrum,p.MusicPlayerLevelMeter,p.MusicPlayerDigitalLevelMeter],queue:p.TrackSequence||g.TrackSequence||null,gotoBusy:!!(gotoNav.item&&gotoNav.item.visible)}}\n",
         "Loader {\n",
         "id:gotoNav\n",
         "anchors.fill:parent\n",

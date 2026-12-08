@@ -1,6 +1,6 @@
 {
   "input_sha256": "f515f75e48e84460c18707e5408c6c09c26a77a13deccdee23e220dc81f49124",
-  "output_sha256": "2678b8a55c696b72db7140dbaa834f91bfc675e691fa884562fe1635437562ea",
+  "output_sha256": "0275801b4582dfa3ec3826a9b4a1843aac8de23243d29573663d271973d7c8f6",
   "resources": [
     {
       "offset": 6191926,
@@ -109,6 +109,12 @@
       "slot": 3703,
       "compressed": true,
       "patch": "patches/qml/63a5e8.json"
+    },
+    {
+      "offset": 6534394,
+      "slot": 4652,
+      "compressed": true,
+      "patch": "patches/qml/63b4fa.json"
     },
     {
       "offset": 6564958,

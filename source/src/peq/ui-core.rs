@@ -103,6 +103,8 @@ impl UiState {
         let body = format!("{{\"requestId\":{},\"ok\":{},\"error\":{},\"enabled\":{},\"backendReady\":{},\"selected\":{},\"profiles\":[{}]}}\n",
             json_string(id), error.is_none(), json_string(error.as_deref().unwrap_or("")), enabled,
             self.backend_ready(), json_string(&self.selected()), profiles);
+        let body = body.trim_end().strip_suffix('}').ok_or("Invalid state body")?.to_string()
+            + ",\"designMode\":" + &json_string(&design_mode(&self.control()).unwrap_or_else(|_| "unknown".into())) + "}\n";
         atomic_text(&self.runtime.join("ui-state.json"), &body)
     }
     fn change(&self, selection: &str) -> Result<(), String> {
@@ -137,6 +139,7 @@ impl UiState {
             [_, "refresh"] => Ok(()),
             [_, "off"] => self.change("off"),
             [_, "load", name] => self.change(name),
+            [_, "mode", mode] => self.change_mode(mode),
             _ => Err("Invalid PEQ request".into()),
         };
         (id.to_string(), result)

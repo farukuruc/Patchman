@@ -1,6 +1,6 @@
 {
   "before_sha256": "82bff7e9b53d5ee8218f99fdac4171fa6b0818c6fff108b7291c80600a09a4de",
-  "after_sha256": "97405e4f098633a52907fe2c915a412ea6654c754992b35d33d5002ecb46bd48",
+  "after_sha256": "81bc9c4e63c3f4f8fe019aa30cb5e9ff4c6035abbfd58c158a16a04b12c4c41a",
   "edits": [
     {
       "start": 0,
@@ -186,7 +186,7 @@
         "}\n",
         "SettingItemInfo {\n",
         "title: \"Installed patch\"\n",
-        "info: \"Patchman v1.5.1\"\n",
+        "info: \"Patchman v2.0\"\n",
         "onEdgeReleased: infoMain.onReleased()\n",
         "onEdgeCanceled: infoMain.onReleased()\n",
         "onPressedYPosition: infoMain.pressedYPosition(posY)\n",

@@ -49,7 +49,7 @@ ORIGINAL_LAUNCH=b56b7f7a4d8ba8b450711f8b71fdc19890af2e7fafea467364c3c713def41928
 WRAPPER_SHA=74715c1c09cdb0c7b034e4b3629eebb04ed49054748e4e60f6101c8f2e8d6e57
 BOOT_SHA=80a34a619b77165ba66018cc845c7f0ba24b21774caab303c2264c2b4bf9323c
 LAUNCH_SHA=7e9e4d9ac22a0998e40e7443acb443444e940efb5ea7499dd68e27c17769daac
-BUILD_ID=29531c4aef554c17a01bac2eea8d9f8d86201bb417673f40dafb67d59d6e0eeb
+BUILD_ID=c755602a011cdd43f561d6483aab00da3f15128b173e30beb30cf0d9f603dbb4
 fail() { echo "ERROR: $*"; sync; exit 0; }
 hash_is() { [ "$("$BB" sha256sum "$1" 2>/dev/null | "$BB" cut -d' ' -f1)" = "$2" ]; }
 put() {
@@ -87,8 +87,8 @@ album_mount_data >/dev/null 2>&1 || { restore_daemon recovery; mount -o remount,
 [ -f "$STATE/off" ] && rollback disabled
 [ -f /contents/peq_off ] && rollback manual-off
 hash_is "$BIN/hagodaemon" "$WRAPPER_SHA" || rollback wrapper-unavailable
-hash_is "$ROOT/libsony_peq.so" '38d0fadda997b6b94c8785083436218d722dd1c4831d9c3ed8c20f04bedcdb5d' || rollback shim-checksum
-hash_is "$ROOT/sony-peq-profile" '590d77e4aa4ba1ce750a307283d31d3b41a6dbb8c79b3e711543393009b4ae5a' || rollback reader-checksum
+hash_is "$ROOT/libsony_peq.so" '72d08be0d996d5d57b6c2633b307f149efc8fb14611962eebc72508e71771d90' || rollback shim-checksum
+hash_is "$ROOT/sony-peq-profile" '2da831bf65d391ffb332b2c19f2d1b58d0a54ca316c8a3ba5bcec59c84dc78bb' || rollback reader-checksum
 [ "$("$BB" cat "$STATE/armed" 2>/dev/null)" = "$BUILD_ID" ] || rollback not-armed
 BOOT_ID="$("$BB" cat /proc/sys/kernel/random/boot_id 2>/dev/null)"
 [ -n "$BOOT_ID" ] || rollback no-boot-id
